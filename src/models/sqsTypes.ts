@@ -18,5 +18,7 @@ export interface SQSCommand {
     maxMessages?: number;
     visibilityTimeout?: number;
     waitTimeSeconds?: number;
+    messageGroupId?: string;
+    messageDeduplicationId?: string;
     range: vscode.Range;
 }

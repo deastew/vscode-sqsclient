@@ -18,6 +18,8 @@ export function parseSQSCommands(document: vscode.TextDocument): SQSCommand[] {
     const maxMessagesPattern = /^max-messages\s*:\s*(\d+)$/;
     const visibilityTimeoutPattern = /^visibility-timeout\s*:\s*(\d+)$/;
     const waitTimePattern = /^wait-time\s*:\s*(\d+)$/;
+    const messageGroupIdPattern = /^message-group-id\s*:\s*(.+)$/;
+    const messageDeduplicationIdPattern = /^message-deduplication-id\s*:\s*(.+)$/;
     
     let currentCommand: Partial<SQSCommand> | null = null;
     let commandBodyStartLine = -1;
@@ -73,6 +75,20 @@ export function parseSQSCommands(document: vscode.TextDocument): SQSCommand[] {
             const regionMatch = line.match(regionPattern);
             if (regionMatch) {
                 currentCommand.region = regionMatch[1].trim();
+                continue;
+            }
+            
+            // Check for message-group-id parameter (for SEND commands to FIFO queues)
+            const messageGroupIdMatch = line.match(messageGroupIdPattern);
+            if (messageGroupIdMatch) {
+                currentCommand.messageGroupId = messageGroupIdMatch[1].trim();
+                continue;
+            }
+            
+            // Check for message-deduplication-id parameter (for SEND commands to FIFO queues)
+            const messageDeduplicationIdMatch = line.match(messageDeduplicationIdPattern);
+            if (messageDeduplicationIdMatch) {
+                currentCommand.messageDeduplicationId = messageDeduplicationIdMatch[1].trim();
                 continue;
             }
             

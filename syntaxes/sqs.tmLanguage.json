@@ -43,7 +43,7 @@
       }
     },
     "parameter": {
-      "match": "^(profile|region|max-messages|visibility-timeout|wait-time)\\s*(:)\\s*(.+)$",
+      "match": "^(profile|region|max-messages|visibility-timeout|wait-time|message-group-id|message-deduplication-id)\\s*(:)\\s*(.+)$",
       "captures": {
         "1": {
           "name": "entity.name.function.sqs"

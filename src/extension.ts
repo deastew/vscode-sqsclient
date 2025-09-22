@@ -36,7 +36,9 @@ export function activate(context: vscode.ExtensionContext) {
             const result = await sqsService.sendMessage(
                 command.queueUrl,
                 command.messageBody,
-                command.messageAttributes
+                command.messageAttributes,
+                command.messageGroupId,
+                command.messageDeduplicationId
             );
             
             const panel = createOutputPanel();

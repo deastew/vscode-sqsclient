@@ -50,3 +50,20 @@ region: us-east-1
   "DateTime": "2025-04-29T08:45:00Z"
 }
 ###
+
+# Example with FIFO queue parameters
+SEND https://sqs.us-east-1.amazonaws.com/123456789012/my-fifo-queue.fifo
+profile: my-aws-profile
+region: us-east-1
+message-group-id: order-processing
+message-deduplication-id: order-12345-20240510
+
+{
+  "orderId": "12345",
+  "customerId": "cust-6789",
+  "items": [
+    {"sku": "ABC123", "quantity": 2},
+    {"sku": "DEF456", "quantity": 1}
+  ]
+}
+###

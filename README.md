@@ -39,6 +39,8 @@ Sends a JSON message to an SQS queue.
 SEND https://sqs.region.amazonaws.com/account-id/queue-name
 profile: my-profile
 region: us-east-1
+message-group-id: my-group-1
+message-deduplication-id: unique-message-id
 
 {
   "message": "Hello, SQS!",
@@ -46,6 +48,10 @@ region: us-east-1
 }
 ###
 ```
+
+Available options for SEND commands:
+- `message-group-id`: Required for FIFO queues to group related messages
+- `message-deduplication-id`: Used for FIFO queues to ensure message deduplication
 
 #### RECEIVE
 
@@ -104,7 +110,6 @@ This extension contributes the following settings:
 
 ## Known Issues
 
-- Currently no support for SQS FIFO queues specific features (like message groups)
 - Currently no support for message attributes
 - No ability to delete individual messages after receiving them
 

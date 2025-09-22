@@ -19,12 +19,27 @@ export class SQSService {
     /**
      * Send a message to an SQS queue
      */
-    async sendMessage(queueUrl: string, messageBody: any, messageAttributes?: any): Promise<AWS.SQS.SendMessageResult> {
-        const params = {
+    async sendMessage(
+        queueUrl: string, 
+        messageBody: any, 
+        messageAttributes?: any,
+        messageGroupId?: string,
+        messageDeduplicationId?: string
+    ): Promise<AWS.SQS.SendMessageResult> {
+        const params: AWS.SQS.SendMessageRequest = {
             QueueUrl: queueUrl,
             MessageBody: JSON.stringify(messageBody),
             MessageAttributes: messageAttributes || {}
         };
+
+        // Add FIFO queue specific parameters if provided
+        if (messageGroupId) {
+            params.MessageGroupId = messageGroupId;
+        }
+        
+        if (messageDeduplicationId) {
+            params.MessageDeduplicationId = messageDeduplicationId;
+        }
 
         return await this.sqs.sendMessage(params).promise();
     }

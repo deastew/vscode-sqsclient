@@ -88,6 +88,10 @@ export class SQSDocumentSymbolProvider implements vscode.DocumentSymbolProvider 
                 this.addParameterSymbol(commandSymbol, 'Profile', command.profile, document, i, vscode.SymbolKind.Constant);
             } else if (line.startsWith('region:')) {
                 this.addParameterSymbol(commandSymbol, 'Region', command.region, document, i, vscode.SymbolKind.Constant);
+            } else if (line.startsWith('message-group-id:')) {
+                this.addParameterSymbol(commandSymbol, 'Message Group ID', command.messageGroupId || '', document, i, vscode.SymbolKind.String);
+            } else if (line.startsWith('message-deduplication-id:')) {
+                this.addParameterSymbol(commandSymbol, 'Message Deduplication ID', command.messageDeduplicationId || '', document, i, vscode.SymbolKind.String);
             } else if (line.startsWith('max-messages:')) {
                 this.addParameterSymbol(commandSymbol, 'Max Messages', command.maxMessages?.toString() || '', document, i, vscode.SymbolKind.Number);
             } else if (line.startsWith('visibility-timeout:')) {
